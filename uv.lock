@@ -12,11 +12,15 @@ name = "agentic-ai-vap"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "chromadb" },
-    { name = "duckduckgo-search" },
     { name = "pydantic" },
     { name = "python-dotenv" },
     { name = "requests" },
+]
+
+[package.optional-dependencies]
+local = [
+    { name = "chromadb" },
+    { name = "duckduckgo-search" },
 ]
 
 [package.dev-dependencies]
@@ -26,12 +30,13 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "chromadb", specifier = ">=0.6.0" },
-    { name = "duckduckgo-search", specifier = ">=7.0.0" },
+    { name = "chromadb", marker = "extra == 'local'", specifier = ">=0.6.0" },
+    { name = "duckduckgo-search", marker = "extra == 'local'", specifier = ">=7.0.0" },
     { name = "pydantic", specifier = ">=2.10.0" },
     { name = "python-dotenv", specifier = ">=1.0.1" },
     { name = "requests", specifier = ">=2.32.0" },
 ]
+provides-extras = ["local"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=8.3.0" }]

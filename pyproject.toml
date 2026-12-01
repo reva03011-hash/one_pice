@@ -4,11 +4,15 @@ version = "0.1.0"
 description = "5-Day VAP Day 1: Environment check and ChromaDB vector search lab"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    "chromadb>=0.6.0",
-    "duckduckgo-search>=7.0.0",
     "pydantic>=2.10.0",
     "python-dotenv>=1.0.1",
     "requests>=2.32.0",
+]
+
+[project.optional-dependencies]
+local = [
+    "chromadb>=0.6.0",
+    "duckduckgo-search>=7.0.0",
 ]
 
 [dependency-groups]
